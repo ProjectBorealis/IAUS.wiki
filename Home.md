@@ -24,6 +24,7 @@ For more information about IAUS and Utility Theory, we recommend the following l
   * [Choosing Effective Utility-Based Considerations](http://www.gameaipro.com/GameAIPro3/GameAIPro3_Chapter13_Choosing_Effective_Utility-Based_Considerations.pdf)
 
 * Curvature wiki:
+  * [Utility Theory Crash Course](https://github.com/apoch/curvature/wiki/Utility-Theory-Crash-Course)
   * [Behavior Selection](https://github.com/apoch/curvature/wiki/Understanding-Behavior-Selection)
   * [Response Curve Design](https://github.com/apoch/curvature/wiki/Response-Curve-Design)
 
