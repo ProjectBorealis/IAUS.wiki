@@ -18,6 +18,8 @@ For more information about IAUS and Utility Theory, we recommend the following l
   * [Architecture Tricks: Managing Behaviors in Time, Space, and Depth](https://www.gdcvault.com/play/1018040/Architecture-Tricks-Managing-Behaviors-in) [starts at 33:37]
   * [Building a Better Centaur - AI at Massive Scale](https://gdcvault.com/play/1021848/Building-a-Better-Centaur-AI)
 
+You can also read [Dave Mark's blog](http://intrinsicalgorithm.com/IAonAI/) for more insight and info.
+
 * Game AI Pro chapters:
   * [An Introduction to Utility Theory](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf)
   * [Building Utility Decisions into Your Existing Behavior Tree](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter10_Building_Utility_Decisions_into_Your_Existing_Behavior_Tree.pdf)
