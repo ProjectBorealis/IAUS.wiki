@@ -65,7 +65,7 @@ This means that a behavior may have multiple characters to be evaluated with. Th
 
 **Initial Weight:** Determines the starting score to multiply consideration scores by. Essentially, it is a limit to how high this score can go, as 0.95 * 1 * 1 * 1 = 0.95, so even if all considerations have a high score, it will be limited to 0.95.
 
-**Node Name:** The name of the behavior.
+**Node Name:** The name of the behavior. In this instance, the property can be used to override the default consideration name of “Health” for this consideration type.
 
 Now, let's look at the _Health_ consideration on the _Retreat_ behavior:
 
@@ -243,3 +243,77 @@ Without going into unnecessary details, this function does a collision check to 
 ```
 
 Note that, if an obstructing object is found, it is stored in the blackboard key _ObstructingObjectKey_, the distance between the AI character and the other actor is computed and normalized using _Minimum_ and _Maximum_, and that normalized input is used to compute and return the score using the consideration's response curve. Otherwise, _ObstructingObjectKey_ is emptied and a score of 0 is returned.
+
+## EQS
+
+Finally, let’s look at the EQS service on the _Retreat_ Behavior. 
+
+A _service_ runs while a behavior is active. **EQS** (Environment Query System) is an Unreal Engine 4 system for navigation, which runs a _Query_ on a set of points selected by a _generator_, which is then filtered or scored by _tests_. Typically, you will use this to select an ideal location in the world for the AI to go to. You do not need to use EQS if you’d like to go straight to a known location, like in the case of the zombie, which simply uses a Move To TargetActor node in the behavior routine.
+
+This guide will not cover the system in its entirety, so visit the [EQS documentation](https://docs.unrealengine.com/4.27/en-US/InteractiveExperiences/ArtificialIntelligence/EQS/) to get more information after this example.
+
+![](https://lh6.googleusercontent.com/g2ZB-HXmOgGyU-YZvzfK3xDUPNePA2ct5XGhYooIuKOo2Ra6Rdlw0z8XurPgXA79xjuTWPUe8D-9sZRz9ZVdQkJmMyBw60iD1099hoT7s31UmkPn-bC-Oc47MwDkwqtXIixUOTqQ)
+
+![](https://lh4.googleusercontent.com/qVn1QZUTNtooTUxNWWqpmmPy3OmDTnpwj7lFruAZmej8iOzI0P2GjKPSDrWhmVk1X9x8wYB1eg23Nfa2iUO12uRwtHq22XojOVmr38cmIaDlvfd7HgVnr1nvFAdngSp6lOMOug-z)
+
+In the details panel, you can configure the EQS service.
+
+* **Query Template:** The Environment Query to use for this service (will discuss in a later section).
+* **EQS Blackboard Key:** The Blackboard key which contains the Environment Query to use (alternative option to Query Template), allowing for dynamic Query selection.
+* **Query Config:** Key-value store for parameters passed into the Query
+* **Run Mode:** What results to use from the Query.
+
+![](https://lh3.googleusercontent.com/yNgwx2JdK_wJA4YcVbxXN6Wz7yOipUlyfAOz1sbtX3NT0VDCy5l0NyBCvqVCrvwJPX6AOLNcAMALn43awHS7DVx4tpDO8m-BGnYXNt2VLFJll9Q92SVPuOnRiv91HM4IHHFaFtaX)
+
+* **Single Best Item:** Uses the item with the highest score.
+* **Single Random Item from best x%:** Uses a random item within the top x% items.
+* **All Matching:** Uses a random item which passes filters, ignoring score.
+
+Now, let’s view the _Query_:
+
+![](https://lh4.googleusercontent.com/eEZmpUWoRZZgJTJgy7h9KQT2cHf_2750Gy_Us9bptqT7GwtNmZlOIJBiIQJkVMyMGWbkYEzhbNT6Af-MzmlYZvG5-uPKMlz_btOKcVqjxNmImba92Xg1jppXfkV6wADU7_2c9E1X)
+
+The generator for this _Query_ is a Pathing Grid. You can select your own generator by dragging from the Root node:
+
+![](https://lh5.googleusercontent.com/JctnJc8gqkO-rp66ws5jB6Q-l9m2evlaZIK4S2dVAA3FPCwB4aQduQpr0Ko_Cas6IrlRGrewwhxIlk7zKqXWGbhgbkJO_asiUa4HVg9M_YbrYMYHpLR0h7mKyQTB6dSMg53u0ZAy)
+
+You can adjust many properties in the Pathing Grid generator:
+
+![](https://lh5.googleusercontent.com/WzNG_aCpvJ6GUSDlQPJ67oSR0VqYv3BDBGeRjn1cBwoyEGdLNhm4X8awgdBzpO7JA7RWueOpKQSBOBO2oud6AVcysMUG25VVSwU27w-rObtPZvpQf4Ef1qnRGl2HiBO5t1v-H7wq)
+
+* **Grid Half Size:** This is how far in each direction the pathing grid will be generated in a square around “Generate Around”.
+* **Space Between:** The spacing between each point in the pathing grid. Increasing this will make the set of points more sparse, good for selecting only a few locations where it doesn’t matter to be precise (regrouping behavior, battle preparation, etc.) Making it more dense is good in small areas while in combat.
+* **Generate Around:** The Environment Query Context to generate the pathing grid around.
+
+![](https://lh6.googleusercontent.com/aKUWp1QaKeWXWCTAY9crz9vqkZ1rBhzt93mUre5DpEY5_Vfvh1H5on1PPorUIjoTS4gHs9u6oaXC8LrFDvpZeolaegLWGVkgoCgRs7QkNseH_cPSRU3wZo34YDNGNY1Oqvl4CAeX)
+
+The Item context is an internal built-in query and should not be used. 
+
+The built-in Querier context is the AI character performing the Query.
+Lastly, we currently have one context implemented in our project: AllPlayers, which gets all players (should only be one). It is implemented in Blueprint, and you can create your own Blueprint child class of EnvQueryContext to create your own. Here is the implementation for AllPlayers:
+
+![](https://lh6.googleusercontent.com/kmhxXjQTfMgCbtFIRsMljMQLOPhLWYGsmUtX8I3CEVXER0JNEjcg2rfYGdpKDxvYpD9strhGywbtfbqkPubaYFIKtM1ylQCnAwxJVniJFSNIVS8oPsDMO97Qgr0-0WnOECrX1l6b)
+
+**Projection Data** provides advanced control of the navigation used for this generator.
+
+You can create a new navigation filter, and adjust settings per navigation area. You can use navigation areas as markup, to include or exclude from the navigation filter, as well as set costs for the area:
+
+![](https://lh4.googleusercontent.com/g7HW4VPvyrLxZy0znu62CMaUFoSL-FVtP0Kgvgt4UdzKK9nEqjwjy92QBmyJy9v5yziIEoH7jgInoNcg3LrMZTTRpSCH_VqezwwapS-9YXAwOoSbZXlA94lGWcMTyE0kAsEr58-e)
+
+The next component is _tests_ of a generator. These score and/or filter the set of points from the generator.
+
+![](https://lh6.googleusercontent.com/FIYGrMXDDlGlspHW1ewA4m3NE3PbwKcRxMmBV3VbRCNhiYQFKz5wC-kJgX-LiaMMKUUIyjRhuNPeE9k0S8VZmjK8Qo9CoAI31kU-bw1BET7G36kceI12B3Ffvv37y2EnMe2OHgpp)
+
+The PathExist _test _checks if a path exists from the querier to the item (a point in the grid).
+
+![](https://lh6.googleusercontent.com/fRCjq6pT6-g83wuL816cOotpJDFLneQ4XVLWbOp-LIfah34q5EM1H7CKgQZU5z3mQ_DkX2ODDj6USGWCsfk_xk1AqDG3PphL21eZ3l60ym_fb6A-FLrCaiULbmK0ih9eax-OoYvn)
+
+It filters out those which do not have a valid path.
+
+Next, let’s see this distance _test_:
+
+![](https://lh6.googleusercontent.com/k166TemAROWYMvSjl-RDPsJYeMahyuECYJVzr-kRg8JeCwNG4AjJG1CkpbXn245BV0GZEx7MX1a5GPFOBVHOUB09XEgoTUg9i8MdCfxnRbZHQyUh30DKvd3m2u9DnINWa3VmNhpm)
+
+![](https://lh3.googleusercontent.com/DzSjQS3558ODLFqX9EUv0a2g_iI8epzes1BKIp_4nLoJyQtP3dBTvtLU7oCTVd-zTN4q6sFU7ru-zutO_aEQqBLFea523EbhyxP1NZV14_xUqmy0qkFKKwGKvkoAqN_qzIcvI2jN)
+
+These settings find the 3D distance (**Test Mode**) from players (**Distance To**), and only select points which are at least 2000cm away (**Float Value Min**) from the player, and at most 5000cm (**Float Value Max**) away from the player. Points which are further away are scored higher, so that the AI prefers being further away from the player when retreating.
