@@ -30,9 +30,9 @@ You can also read [Dave Mark's blog](http://intrinsicalgorithm.com/IAonAI/) for 
   * [Behavior Selection](https://github.com/apoch/curvature/wiki/Understanding-Behavior-Selection)
   * [Response Curve Design](https://github.com/apoch/curvature/wiki/Response-Curve-Design)
 
-## IAUS in UE4 Behavior Trees
+## IAUS in UE Behavior Trees
 
-Project Borealis has a custom implementation of IAUS within UE4's Behavior Tree system. This allows us to easily use the full feature-set of Unreal's AI system, while having the flexibility and expressiveness of a Utility AI system.
+Project Borealis has a custom implementation of IAUS within UE's Behavior Tree system. This allows us to easily use the full feature-set of Unreal's AI system, while having the flexibility and expressiveness of a Utility AI system.
 
 As an example, we will look at the Combine Overwatch soldier Behavior Tree, as it covers most of the features of the AI system:
 
