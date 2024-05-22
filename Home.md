@@ -36,13 +36,13 @@ Project Borealis has a custom implementation of IAUS within UE's Behavior Tree s
 
 As an example, we will look at the Combine Overwatch soldier Behavior Tree, as it covers most of the features of the AI system:
 
-![](https://cdn.discordapp.com/attachments/576269413192302613/843303260910911518/behavior-tree.png)
+![](images/behavior-tree.png)
 
 Note that below the Behavior Tree's root there is a **Utility** node with multiple children representing the different **behaviors** of the AI character (_Retreat_, _Move Closer_, _Throw Grenade_, etc.). Behaviors are composed of decorators representing **considerations**, and the Utility node is charge of evaluating them to determine which behavior should be executed.
 
 The **Target Selector** decorator on the Utility node allows the designer to adjust some parameters of the Utility system:
 
-![](https://cdn.discordapp.com/attachments/576269413192302613/843303299451977738/target-selector-settings.png)
+![](images/target-selector-settings.png)
 
 **Inertia Weight:** Currently, this value does not represent actual "inertia" in Utility Theory, but a time duration that limits how often a new behavior should be chosen. In other words, this acts like a cooldown to switch between behaviors. In the future, this will be changed to represent the time duration for the inertia bonus.
 
@@ -52,11 +52,13 @@ Typically, you will not need to change these from their initial set up.
 
 Now, let's look at the _Retreat_ behavior:
 
-![](https://cdn.discordapp.com/attachments/576269413192302613/843303285762031636/retreat-behavior.png)
+![](images/retreat-behavior.png)
 
 This is composed of the considerations (decorators) _Target Prioritization_, _Health_, and _Distance_, and a service node that finds a position to cover from attacks. The behavior settings can be configured in the details panel of the "Retreat" node.
 
-![](https://cdn.discordapp.com/attachments/576269413192302613/843303295191089263/retreat-behavior-settings.png)
+![](images/retreat-behavior-settings-utility.png)
+
+![](images/retreat-behavior-settings-name.png)
 
 The _Target flags_ tell which contexts to evaluate this behavior with:
 * **Target Self:** the AI character itself.
@@ -72,8 +74,8 @@ This means that a behavior may have multiple characters to be evaluated with. Th
 
 Now, let's look at the _Health_ consideration on the _Retreat_ behavior:
 
-![](https://cdn.discordapp.com/attachments/576269413192302613/843303289759072276/retreat-behavior-health.png)
-![](https://cdn.discordapp.com/attachments/576269413192302613/843303281237032960/response-curve.png)
+![](images/retreat-behavior-health.png)
+![](images/response-curve.png)
 
 In the consideration's details panel, you can see a preview of the current response curve and adjust it:
 * The X axis of this curve is the input from _Minimum_ to _Maximum_. Typically, this range is determined automatically by the consideration type, but can be tuned if necessary. Any input outside the range will be clamped to within bounds.
@@ -81,7 +83,7 @@ In the consideration's details panel, you can see a preview of the current respo
 
 There are several response curves to choose from, each with its own settings:
 
-![](https://cdn.discordapp.com/attachments/576269413192302613/843303277117308948/curve-selection.png)
+![](images/curve-selection.png)
 
 You can drag the parameters around to tune your response curve easily, and see the effect of each adjustment in the preview image.
 
@@ -95,7 +97,7 @@ For more information about response curve design, we recommend the following lea
 
 Finally, you can add new considerations by right clicking the behavior and selecting _"Add Decorator"_. Note that putting decorators that are not considerations does not make sense in the context of IAUS, and may crash the Engine at runtime.
 
-![](https://cdn.discordapp.com/attachments/576269413192302613/843303269060575242/consideration-list.png)
+![](images/consideration-list.png)
 
 ## Implementing Considerations
 
